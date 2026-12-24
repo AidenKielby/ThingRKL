@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>LiveText — Text stream</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <span class="brand-icon" aria-hidden="true">&gt;_</span>
+                <span>Live<span class="brand-accent">Text</span></span>
+            </a>
+            <button class="button button-quiet" id="logout-button" type="button">Sign out</button>
+        </div>
+    </header>
+
+    <main class="container page">
+        <div class="page-heading">
+            <div>
+                <h1>Text stream<span class="heading-period">.</span></h1>
+                <p class="muted">Incoming text from your connected client.</p>
+            </div>
+            <div class="connection-status" role="status">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="connection-status">Awaiting connection</span>
+            </div>
+        </div>
+
+        <section class="panel stream-panel" aria-labelledby="stream-heading">
+            <div class="panel-header">
+                <div class="panel-label">
+                    <h2 id="stream-heading">Received text</h2>
+                </div>
+                <div class="actions">
+                    <button class="button button-secondary" id="copy-button" type="button">
+                        <span class="copy-icon" aria-hidden="true"></span>
+                        Copy
+                    </button>
+                    <button class="button button-danger" id="clear-button" type="button">Clear</button>
+                </div>
+            </div>
+
+            <pre class="text-output" id="live-text" tabindex="0">{{ text | default('') }}</pre>
+
+            <div class="panel-footer">
+                <span id="last-updated">No updates yet</span>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
